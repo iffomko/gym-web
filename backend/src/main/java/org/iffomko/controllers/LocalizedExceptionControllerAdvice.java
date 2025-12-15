@@ -10,9 +10,19 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Глобальный обработчик локализованных исключений.
+ */
 @ControllerAdvice
 public class LocalizedExceptionControllerAdvice {
 
+    /**
+     * Обрабатывает {@link LocalizedException} и возвращает унифицированный JSON‑ответ.
+     *
+     * @param ex      выброшенное исключение
+     * @param request текущий HTTP‑запрос
+     * @return тело ответа с сообщением об ошибке, временем и путём
+     */
     @ExceptionHandler(value = LocalizedException.class)
     public ResponseEntity<Map<String, String>> handleLocalizedException(LocalizedException ex, HttpServletRequest request) {
         Map<String, String> errorView = new HashMap<>();

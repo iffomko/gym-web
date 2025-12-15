@@ -15,6 +15,9 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import static org.iffomko.domain.ControllerNames.*;
 
+/**
+ * Основная конфигурация Spring Security для приложения.
+ */
 @Configuration
 @EnableWebSecurity
 public class AuthConfig {
@@ -22,6 +25,13 @@ public class AuthConfig {
     private final PasswordEncoder passwordEncoder;
     private final UserDetailsService userDetailsService;
 
+    /**
+     * Создаёт конфигурацию безопасности.
+     *
+     * @param entryPoint         точка входа для Basic‑аутентификации
+     * @param passwordEncoder    шифровщик паролей
+     * @param userDetailsService сервис загрузки пользователей
+     */
     public AuthConfig(AuthenticationEntryPoint entryPoint,
                       PasswordEncoder passwordEncoder,
                       UserDetailsService userDetailsService) {
@@ -30,12 +40,26 @@ public class AuthConfig {
         this.userDetailsService = userDetailsService;
     }
 
+    /**
+     * Настраивает менеджер аутентификации с использованием
+     * {@link UserDetailsService} и {@link PasswordEncoder}.
+     *
+     * @param authBuilder билдер менеджера аутентификации
+     * @throws Exception при ошибках конфигурации
+     */
     @Autowired
     public void configureGlobal(AuthenticationManagerBuilder authBuilder) throws Exception {
         authBuilder.userDetailsService(userDetailsService)
                 .passwordEncoder(passwordEncoder);
     }
 
+    /**
+     * Определяет цепочку фильтров безопасности и правила доступа к ресурсам.
+     *
+     * @param http объект конфигурации HTTP‑безопасности
+     * @return сконфигурированная цепочка фильтров
+     * @throws Exception при ошибках конфигурации
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(registry -> registry
