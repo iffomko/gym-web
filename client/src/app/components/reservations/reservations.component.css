@@ -1,0 +1,40 @@
+.reservation-content {
+  max-height: 100vh;
+  width: 100%;
+
+  overflow-y: auto;
+}
+
+.reservation-wrapper {
+  border: 0.1rem solid #eeeeee;
+  border-radius: 0.5rem;
+  margin-right: 1rem;
+
+  transition: all ease-in-out 0.3s;
+}
+
+.reservation-wrapper:hover {
+  background-color: #eeeeee;
+}
+
+.wrapper {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+
+  margin: 1rem;
+}
+
+.title {
+  font-weight: 600;
+
+  margin: 0 1rem 0 0;
+
+  word-break: break-all;
+}
+
+.value {
+  margin: 0;
+
+  word-break: break-all;
+}

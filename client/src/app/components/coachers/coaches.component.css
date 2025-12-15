@@ -1,0 +1,43 @@
+.coach-wrapper {
+  font-family: Montserrat, sans-serif;
+  font-size: 1rem;
+
+  max-height: 100vh;
+
+  overflow-y: auto;
+}
+
+.coach {
+  margin-right: 2rem;
+
+  border: 0.1rem solid #eeeeee;
+  border-radius: 0.5rem;
+
+  transition: all ease-in-out 0.3s;
+}
+
+.coach:hover {
+  background-color: #eeeeee;
+}
+
+.wrapper {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+
+  margin: 1rem;
+}
+
+.title {
+  font-weight: 600;
+
+  margin: 0 1rem 0 0;
+
+  word-break: break-all;
+}
+
+.value {
+  margin: 0;
+
+  word-break: break-all;
+}

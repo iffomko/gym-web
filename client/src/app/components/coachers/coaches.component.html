@@ -1,0 +1,25 @@
+<h2 *ngIf="coaches.length === 0" class="p-5">OOPS.. Доступных в данный момент тренеров нет...</h2>
+<div *ngIf="coaches.length !== 0" class="p-5 w-100 d-flex align-items-start justify-content-start flex-wrap coach-wrapper">
+  <div class="col-4 p-3 mb-3 coach" *ngFor="let coach of coaches">
+    <div class="wrapper">
+      <p class="title">Имя:</p>
+      <p class="value">{{ coach.firstName }}</p>
+    </div>
+    <div class="wrapper">
+      <p class="title">Фамилия:</p>
+      <p class="value">{{ coach.lastName }}</p>
+    </div>
+    <div class="wrapper">
+      <p class="title">Телефон:</p>
+      <p class="value">{{ coach.phone }}</p>
+    </div>
+    <div class="wrapper">
+      <p class="title">Предмет:</p>
+      <p class="value">{{ getActivityName(coach.activityType) }}</p>
+    </div>
+    <form #reservationForm="ngForm" (ngSubmit)="makeReservation($event, coach, reservationForm)">
+      <input type="datetime-local" class="form-control" id="reservation-date" name="reservation-date" ngModel>
+      <button class="mt-1 btn btn-secondary">Забронировать</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="w-100 wrapper">
+  <div class="header"></div>
+
+  <div class="p-5 d-flex flex-column align-items-center justify-content-center activities-wrapper">
+<!--    <h1 class="activities-title">У нас есть:</h1>-->
+    <div class="d-flex align-items-start justify-content-center">
+      <div (click)="select(ActivityType.BOXING)"
+           class="position-relative activity-item boxing">
+        <div class="activity-icon"></div>
+        <div class="activity-title">
+          <fa-icon [icon]="faUserNinja"/>
+          Бокс
+        </div>
+      </div>
+      <div (click)="select(ActivityType.GYM)"
+           class="position-relative activity-item gym">
+        <div class="activity-icon"></div>
+        <div class="activity-title">
+          <fa-icon [icon]="faDumbbell"/>
+          Тренажерный зал
+        </div>
+      </div>
+      <div (click)="select(ActivityType.DANCING)"
+           class="position-relative activity-item dancing">
+        <div class="activity-icon"></div>
+        <div class="activity-title">
+          <fa-icon [icon]="faBolt"/>
+          Танцы
+        </div>
+      </div>
+      <div (click)="select(ActivityType.SWIMMING_POOL)"
+           class="position-relative activity-item swimming-pool">
+        <div class="activity-icon"></div>
+        <div class="activity-title">
+          <fa-icon [icon]="faPersonSwimming"/>
+          Бассейн
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="selectedActivity == ActivityType.BOXING"
+       class="p-4 activity-description-wrapper">
+    <div class="container">
+      <div class="icon">
+        <fa-icon [icon]="faUserNinja"/>
+      </div>
+      <p class="activity-description">
+        Погрузитесь в захватывающий мир бокса, где наши опытнейшие тренеры с энтузиазмом раскрывают секреты техники и тактики.
+        Каждая тренировка дарит мощный заряд энергии,
+        улучшает физическую форму и уверенность, приближая вас к новым победам и спортивным вершинам!
+      </p>
+    </div>
+  </div>
+  <div *ngIf="selectedActivity == ActivityType.GYM"
+       class="p-4 activity-description-wrapper">
+    <div class="container">
+      <div class="icon">
+        <fa-icon [icon]="faDumbbell"/>
+      </div>
+      <p class="activity-description">
+        Испытайте мощь и энергию занятий под чутким руководством наших специалистов. Индивидуальный подход,
+        современные методики и дружелюбная атмосфера помогут развить силу, гибкость и здоровье, раскрывая весь потенциал вашего тела!
+      </p>
+    </div>
+  </div>
+  <div *ngIf="selectedActivity == ActivityType.DANCING"
+       class="p-4 activity-description-wrapper">
+    <div class="container">
+      <div class="icon">
+        <fa-icon [icon]="faBolt"/>
+      </div>
+      <p class="activity-description">
+        Откройте для себя радость движения на зажигательных занятиях с профессиональными хореографами.
+        Каждая тренировка наполнена вдохновением, улучшает координацию и грацию, даря заряд бодрости и уверенности, чтобы вы стали звездой танцпола!
+      </p>
+    </div>
+  </div>
+  <div *ngIf="selectedActivity == ActivityType.SWIMMING_POOL"
+       class="p-4 activity-description-wrapper">
+    <div class="container">
+      <div class="icon">
+        <fa-icon [icon]="faPersonSwimming"/>
+      </div>
+      <p class="activity-description">
+        Погрузитесь в мир водных тренировок, где квалифицированные тренеры создают уникальные программы для укрепления здоровья.
+        Каждая минута в бассейне дарит свежесть, улучшает выносливость и дарит ощущение свободы, вдохновляя на новые достижения!
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<form class="col-5 p-5" #registerForm="ngForm" autocomplete="off" (ngSubmit)="register($event, registerForm)">
+  <h1 class="login-title">Зарегистрироваться</h1>
+  <div class="form-group">
+    <label for="first-name">Ваше имя</label>
+    <input type="text" class="form-control" id="first-name" name="firstName" ngModel placeholder="Введите имя...">
+  </div>
+  <div class="form-group">
+    <label for="last-name">Ваша фамилия</label>
+    <input type="text" class="form-control" id="last-name" name="lastName" ngModel placeholder="Введите фамилию...">
+  </div>
+  <div class="form-group">
+    <label for="phone">Номер телефона</label>
+    <input type="tel" class="form-control" id="phone" name="phone" ngModel placeholder="Введите телефон...">
+  </div>
+  <div class="form-group">
+    <label for="password">Пароль</label>
+    <input type="password" class="form-control" id="password" name="password" ngModel  placeholder="Пароль..." autocomplete="new-password">
+  </div>
+  <div class="d-flex align-items-center justify-content-start mt-2">
+    <button type="submit" class="btn btn-secondary">Зарегистрироваться</button>
+    <a class="exists-account" routerLink="/login">Есть аккаунт?</a>
+  </div>
+</form>

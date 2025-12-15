@@ -1,0 +1,26 @@
+<div class="w-100 position-relative wrapper" [class]="{'p-5': !collapsed, 'p-3': collapsed}">
+  <nav *ngIf="!collapsed" class="d-flex flex-column align-items-center justify-content-start w-100">
+    <a *ngIf="!user" routerLink="/login" class="text-center mb-4 item">Войти в аккаунт</a>
+    <div *ngIf="user" class="d-flex align-items-center justify-content-center mb-4">
+      <a class="text-center item">{{ user.firstName + ' ' + user.lastName }}</a>
+      <div class="separator"></div>
+      <button class="logout-btn" (click)="logout()">Выйти</button>
+    </div>
+    <a routerLink="/" class="text-center mb-4 item">Главная</a>
+    <a *ngIf="user" routerLink="/coaches" class="text-center mb-4 item">Бронирование</a>
+    <a *ngIf="user" routerLink="/reservations" class="text-center mb-4 item">Мои брони</a>
+  </nav>
+  <nav *ngIf="collapsed" class="d-flex flex-column align-items-center justify-content-start w-100">
+    <a *ngIf="!user" routerLink="/login" class="text-center mb-4 item"><fa-icon [icon]="faUser"/></a>
+    <a *ngIf="user" routerLink="/login" class="text-center mb-4 item" (click)="logout()"><fa-icon [icon]="faRightFromBracket"/></a>
+    <a routerLink="/" class="text-center mb-4 item"><fa-icon [icon]="faHouse"/></a>
+    <a *ngIf="user" routerLink="/coaches" class="text-center mb-4 item"><fa-icon [icon]="faShop"/></a>
+    <a *ngIf="user" routerLink="/reservations" class="text-center mb-4 item"><fa-icon [icon]="faUsers"/></a>
+  </nav>
+  <button class="collapsed-btn" [ngClass]="{
+    'open': collapsed,
+    'close': !collapsed
+  }" (click)="toggleCollapsed()">
+    <fa-icon [icon]="faArrowsUpToLine"/>
+  </button>
+</div>

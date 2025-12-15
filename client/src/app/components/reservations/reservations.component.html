@@ -1,0 +1,21 @@
+<h2 *ngIf="reservations.length == 0" class="p-5">
+  {{ EMPTY_RESERVATIONS_LIST_MESSAGE }}
+</h2>
+<div *ngIf="reservations.length > 0"
+     class="p-5 d-flex align-items-start justify-content-start flex-wrap reservation-content">
+  <div class="p-3 col-4 mb-3 reservation-wrapper" *ngFor="let reservation of reservations">
+    <div class="wrapper">
+      <p class="title">Тренер:</p>
+      <p class="value">{{ reservation.coach.firstName + ' ' + reservation.coach.lastName }}</p>
+    </div>
+    <div class="wrapper">
+      <p class="title">Его номер:</p>
+      <p class="value">{{ reservation.coach.phone }}</p>
+    </div>
+    <div class="wrapper">
+      <p class="title">Дата:</p>
+      <p class="value">{{ format(reservation.reservationDate) }}</p>
+    </div>
+    <button class="btn btn-danger" (click)="cancelReservation(reservation.id)">Отменить бронь</button>
+  </div>
+</div>
